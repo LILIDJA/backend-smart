@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Initialisation des données</title>
+</head>
+<body>
+    <h1>Initialisation des données SmartAgroMap</h1>
+    <button onclick="initData()" style="padding: 15px; background: #4CAF50; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;">
+        🚀 INITIALISER LES DONNÉES
+    </button>
+    <div id="result" style="margin-top: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 5px;"></div>
+
+    <script>
+        async function initData() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '⏳ Initialisation en cours...';
+            
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/init-data', {
+                    method: 'POST'
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = '✅ ' + data.message;
+                    resultDiv.style.backgroundColor = '#e8f5e9';
+                } else {
+                    resultDiv.innerHTML = '❌ Erreur: ' + (data.detail || 'Inconnue');
+                    resultDiv.style.backgroundColor = '#ffebee';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '❌ Erreur de connexion: ' + error.message;
+                resultDiv.style.backgroundColor = '#ffebee';
+            }
+        }
+    </script>
+</body>
+</html>
